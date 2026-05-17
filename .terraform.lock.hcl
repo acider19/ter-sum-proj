@@ -2,8 +2,8 @@
 # Manual edits may be lost in future updates.
 
 provider "registry.terraform.io/yandex-cloud/yandex" {
-  version = "0.202.0"
+  version = "0.203.0"
   hashes = [
-    "h1:ufzAXGNl3mGnn0TCsTpAoqYF9NabQTOmCaNSQiylPcM=",
+    "h1:welKAhVnbpEuCWQqFnzPYG9tpfQwYc6hKpqWWWkg/iA=",
   ]
 }

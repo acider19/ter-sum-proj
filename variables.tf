@@ -96,8 +96,8 @@ variable "database_mdb_user" {
   type        = string
   description = "database user"
 }
-variable "database_mdb_password" {
-  type        = string
-  description = "database password"
-  sensitive   = true
-}
+# variable "database_mdb_password" {
+#   type        = string
+#   description = "database password"
+#   sensitive   = true
+# }

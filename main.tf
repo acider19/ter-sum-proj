@@ -35,11 +35,11 @@ locals {
 # создание ВМ
 module "web_server" {
   source             = "git::https://github.com/udjin10/yandex_compute_instance.git?ref=main"
-  env_name           = "${var.project_name}-${var.env_name}"
+  env_name           = local.name_prefix
   network_id         = module.vpc.vpc_id
   subnet_zones       = [module.vpc.subnet_zone[0]]
   subnet_ids         = [module.vpc.subnet_id[0]]
-  instance_name      = "${local.name_prefix}-${var.vm_name}"
+  instance_name      = var.vm_name
   instance_count     = 1
   image_family       = var.image
   public_ip          = true
@@ -68,11 +68,23 @@ module "database_mdb" {
   cluster_id  = module.cluster_mdb.cluster_id
   db_name     = "${local.name_prefix}-${var.database_mdb_name}"
   db_user     = var.database_mdb_user
-  db_password = var.database_mdb_password
+  db_password = data.yandex_lockbox_secret_version_entry.my_secret.text_value
 }
 
 # создание registry
 module "registry" {
   source        = "./modules/registry"
   registry_name = "${local.name_prefix}-${var.registry_name}"
+  my_labels = {
+    project = var.project_name
+  }
+}
+
+data "yandex_lockbox_secret" "my_secret" {
+  name = "mysql_db_password"
+}
+
+data "yandex_lockbox_secret_version_entry" "my_secret" {
+  secret_id = data.yandex_lockbox_secret.my_secret.id
+  key       = "db_password"
 }

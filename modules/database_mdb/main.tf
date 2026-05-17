@@ -15,10 +15,10 @@ resource "yandex_mdb_mysql_user" "my_user" {
   }
 
   connection_limits {
-    max_questions_per_hour   = 10
-    max_updates_per_hour     = 20
-    max_connections_per_hour = 30
-    max_user_connections     = 40
+    max_questions_per_hour   = 0
+    max_updates_per_hour     = 0
+    max_connections_per_hour = 0
+    max_user_connections     = 0
   }
 
   global_permissions = ["PROCESS"]
